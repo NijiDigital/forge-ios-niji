@@ -95,7 +95,7 @@ XCPROJECT=NAME.xcodeproj
 SCHEME=
 APP_NAME=
 APP_ENVIRONMENT= # Define the environment
-TARGET= # For launching the send_metrics lane
+TARGET= # For launching the analyze lane
 TARGET_TEST=
 
 # Firebase
@@ -132,8 +132,8 @@ Options are passed as lane parameters (e.g. `badge:true`). They can be combined 
 
 | Option | Type | Lanes | Description |
 | --- | --- | --- | --- |
-| `env` | `String` | `prepare`, `test`, `merge_request`, `archive`, `ota`, `beta`, `send_metrics` | Switch to the specified environment (e.g. `dev`, `uat`, `prod`). Calls the overridable `switch_to_env` lane. |
-| `config` | `String` | `prepare`, `test`, `merge_request`, `archive`, `ota`, `beta`, `send_metrics` | Apply the specified Xcode configuration (e.g. `Debug`, `InHouse`, `Release`). Calls the overridable `config` lane. |
+| `env` | `String` | `prepare`, `test`, `analyze`, `archive`, `ota`, `beta` | Switch to the specified environment (e.g. `dev`, `uat`, `prod`). Calls the overridable `switch_to_env` lane. |
+| `config` | `String` | `prepare`, `test`, `analyze`, `archive`, `ota`, `beta` | Apply the specified Xcode configuration (e.g. `Debug`, `InHouse`, `Release`). Calls the overridable `config` lane. |
 | `badge` | `Boolean` | `archive`, `ota`, `beta` | Add a version/build/environment badge on the app icon. Default: `false`. |
 | `enterprise` | `Boolean` | `archive`, `ota`, `beta` | Use Apple Developer Enterprise provisioning profiles (`true` = `enterprise`, `false` = `ad-hoc`). Default: `false`. |
 | `appstore` | `Boolean` | `archive` | Export for App Store distribution (`true` = `app-store`). Automatically set to `true` by the `beta` lane. Default: `false`. |
@@ -152,3 +152,5 @@ bundle exec fastlane test env:dev config:Debug
 - `switch_to_env`
 - `before_prepare`
 - `after_prepare`
+- `before_test`
+- `after_test`
