@@ -1,7 +1,6 @@
 gem 'fastlane-plugin-badge'
 gem 'fastlane-plugin-brew'
 gem 'fastlane-plugin-changelog'
-gem 'fastlane-plugin-dependency_check_ios_analyzer'
 gem 'fastlane-plugin-firebase_app_distribution'
 gem 'fastlane-plugin-xcconfig'
 gem 'fastlane-plugin-xcodegen'
