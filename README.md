@@ -46,7 +46,7 @@ git submodule add https://github.com/NijiDigital/forge-ios-niji.git forge
 cd ..
 ```
 
-The `fastlane/forge/` folder contains shared lanes, Danger plugins, base SwiftLint configuration, and more. A `.gitmodules` file is created at the repository root; commit it along with the other changes.
+The `fastlane/forge/` folder contains shared lanes, base SwiftLint configuration, and more. A `.gitmodules` file is created at the repository root; commit it along with the other changes.
 
 To clone a project that already uses Forge:
 
@@ -112,18 +112,11 @@ KEY_ID=
 ISSUER_ID=
 KEY_FILEPATH=
 
-# Danger
-DANGERFILE_PATH=fastlane/forge/Dangerfile
-JIRA_REF=/(\b((JIRA)-)|#)[0-9]+\b/i
-XCOV_MIN_PERCENTAGE=80.00
-XCOV_IGNORE_FILE_PATH=.xcovignore
-
 # Optional
 PODFILE_PATH=Podfile
 XCODEGEN_PATH=project.yml
 POESIE_PATH=
 CHANGELOG_PATH=CHANGELOG.md
-DEPENDENCY_CHECK_SUPPRESSION_FILE_PATH=
 ```
 
 ## Fastlane options
