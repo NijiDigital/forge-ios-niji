@@ -1,3 +1,5 @@
+require 'shellwords'
+
 ###########################
 # Overrides methods       #
 ###########################
@@ -90,27 +92,14 @@ end
 # Test                    #
 ###########################
 
-desc 'Merge request analysis'
-lane :merge_request do |options|
-  prepare(options)
-
-  if ENV['PODFILE_PATH'].nil?
-    scan_with_project
-  else
-    scan_with_workspace
-  end
-
-  sonar_scanner
-
-  dependency_track
-
-  danger(dangerfile: ENV['DANGERFILE_PATH']) if is_ci && !ENV['DANGERFILE_PATH'].nil?
-
-  after_test(options)
+lane :before_test do |options|
+  # override method
 end
 
 desc 'Runs all the tests'
 lane :test do |options|
+  before_test(options)
+
   prepare(options)
 
   if ENV['PODFILE_PATH'].nil?
@@ -118,8 +107,6 @@ lane :test do |options|
   else
     scan_with_workspace
   end
-
-  danger(dangerfile: ENV['DANGERFILE_PATH']) if is_ci && !ENV['DANGERFILE_PATH'].nil?
 
   after_test(options)
 end
@@ -357,15 +344,16 @@ end
 # Metrics / Sonar         #
 ###########################
 
-desc "Send all metrics to Sonar"
-lane :send_metrics do |options|
+desc "Run the tests and send the analysis to Sonar (merge request or scheduled build)"
+lane :analyze do |options|
+  # Installed first so that a broken tool fails the build before the tests run.
+  install_metrics_tools
   test(options)
   sonar_scanner
 end
 
 desc "Scan the project with Sonar"
 lane :sonar_scanner do
-  install_metrics_tools
   sonar(
     sonar_url: ENV['SONAR_URL'],
     sonar_login: ENV['SONAR_TOKEN'],
@@ -376,6 +364,13 @@ end
 desc "Install all metrics tools"
 private_lane :install_metrics_tools do
   if is_ci
+    # The CI image Python may lack the SSL module, and mobsfscan needs Python >= 3.10:
+    # install it in a venv of the Homebrew Python, put first in PATH.
+    brew_install(package: 'python@3.13')
+    venv_path = File.join(Dir.home, '.venvs', 'metrics')
+    python = File.join(sh('brew --prefix python@3.13', log: false).strip, 'bin', 'python3.13')
+    sh("#{python.shellescape} -m venv #{venv_path.shellescape}")
+    ENV['PATH'] = "#{File.join(venv_path, 'bin')}:#{ENV.fetch('PATH')}"
     sh("pip3 install --upgrade mobsfscan")
   else
     brew_install(package: 'pipx')
