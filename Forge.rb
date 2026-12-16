@@ -355,7 +355,7 @@ desc "Scan the project with Sonar"
 lane :sonar_scanner do
   sonar(
     sonar_url: ENV['SONAR_URL'],
-    sonar_login: ENV['SONAR_TOKEN'],
+    sonar_token: ENV['SONAR_TOKEN'],
     project_version: get_app_version
   )
 end
